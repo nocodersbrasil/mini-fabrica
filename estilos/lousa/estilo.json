@@ -1,0 +1,9 @@
+{
+  "nome": "Lousa",
+  "letras_na_legenda": 19,
+  "cores": {
+    "verde": "Verde escolar",
+    "preto": "Preto de cafeteria",
+    "noite": "Azul-noite"
+  }
+}

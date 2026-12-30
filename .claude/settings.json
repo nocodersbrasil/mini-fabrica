@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./chaves.env)",
+      "Edit(./chaves.env)"
+    ],
+    "ask": [
+      "Bash(*reel.py*--gastar*)",
+      "PowerShell(*reel.py*--gastar*)"
+    ]
+  }
+}

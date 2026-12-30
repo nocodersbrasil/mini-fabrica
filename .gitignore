@@ -1,0 +1,30 @@
+# Chaves: so o modelo vazio entra no git
+/chaves*
+*.env
+!/chaves.exemplo.env
+
+# Onde esta o Transcritor neste computador
+transcritor.txt
+
+# Onde esta o painel online, se nao for a pasta vizinha
+painel.txt
+
+# Ambiente e arquivos gerados
+.venv/
+__pycache__/
+*.pyc
+temporarios/
+
+# O que e do aluno
+meus/
+reels/
+*.db
+*.db-*
+
+# Audios e videos
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.mov
+*.webm

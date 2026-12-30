@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini fábrica de reels</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1><a href="#">Mini fábrica de reels</a></h1>
+  </header>
+
+  <main>
+    <div id="aviso" class="aviso" role="alert" hidden></div>
+
+    <section id="tela-lista" hidden>
+      <ul id="ideias" class="lista ideias"></ul>
+      <ul id="lista" class="lista"></ul>
+      <div id="vazio" class="vazio" hidden>
+        <h2>Nenhum reel ainda</h2>
+        <p>Abra esta pasta no Claude Code e escreva, por exemplo: <strong>cria um reel sobre calibrar o pneu da bicicleta</strong>.</p>
+        <p>O Claude conduz até o vídeo, e tudo aparece aqui sozinho.</p>
+      </div>
+    </section>
+
+    <article id="tela-reel" hidden>
+      <a class="voltar" href="#">Todos os reels</a>
+      <h2 id="titulo"></h2>
+      <ol id="etapas" class="etapas" aria-label="Etapas do reel"></ol>
+      <p id="linha" class="linha"></p>
+      <dl class="medidas">
+        <div><dt>Palavras</dt><dd id="palavras"></dd></div>
+        <div><dt>Tempo estimado</dt><dd id="tempo"></dd></div>
+        <div id="caixa-real" hidden><dt>Tempo da narração</dt><dd id="real"></dd></div>
+        <div><dt>Cenas</dt><dd id="quantas"></dd></div>
+        <div id="caixa-visual" hidden><dt>Estilo</dt><dd id="visual"></dd></div>
+      </dl>
+      <div id="trabalho" class="trabalho" role="status" hidden></div>
+      <p id="origem" class="origem"></p>
+      <nav id="versoes" class="versoes" aria-label="Versões do roteiro"></nav>
+      <p id="antiga" class="aviso" hidden></p>
+
+      <section id="narracao" class="cartao">
+        <h3>Narração</h3>
+        <div id="ouvir" hidden>
+          <audio id="audio" controls preload="metadata"></audio>
+          <p id="conferencia"></p>
+        </div>
+        <div class="escolhas">
+          <div>
+            <h4>Voz do Google</h4>
+            <div id="vozes" class="vozes"></div>
+            <p id="pedidos" class="dica"></p>
+          </div>
+          <div>
+            <h4>Sua voz</h4>
+            <div id="gravacoes" class="vozes"></div>
+            <label class="botao" id="enviar">Enviar gravação
+              <input id="arquivo" type="file" accept="audio/*,video/*">
+            </label>
+            <p class="dica">Áudio ou vídeo, até 3 minutos. Fica só neste computador.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="caixa-video" class="cartao" hidden>
+        <h3>Vídeo</h3>
+        <div class="video">
+          <video id="video" controls playsinline preload="metadata" hidden></video>
+          <div>
+            <p id="video-situacao"></p>
+            <label class="escolha"><input id="com-legenda" type="checkbox" checked> Com legenda</label>
+            <div class="botoes">
+              <button id="gerar" class="principal" type="button"></button>
+              <a id="baixar" class="botao" download hidden>Baixar vídeo</a>
+              <button id="pasta" type="button">Abrir a pasta</button>
+            </div>
+            <p class="dica">É feito neste computador, sem gastar pedido de voz nem assinatura.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="caixa-cor" class="cartao" hidden>
+        <h3>Cor</h3>
+        <div id="cores" class="vozes"></div>
+        <p class="dica">Trocar a cor refaz as imagens neste computador, sem gastar assinatura. Depois, aprove as imagens e gere o vídeo de novo.</p>
+      </section>
+
+      <div class="titulo-cenas">
+        <h3 id="titulo-cenas">Cenas</h3>
+        <button id="aprovar" class="principal" type="button" hidden>Aprovar as imagens</button>
+      </div>
+      <ol id="cenas" class="cenas"></ol>
+      <button id="excluir" class="perigo" type="button">Excluir este reel</button>
+    </article>
+  </main>
+
+  <dialog id="grande" aria-label="Imagem da cena em tamanho maior">
+    <img id="grande-foto" alt="">
+    <button id="grande-fechar" type="button">Fechar</button>
+  </dialog>
+
+  <dialog id="confirmar">
+    <h2>Criar a voz <span id="confirmar-voz"></span>?</h2>
+    <p id="confirmar-pedidos"></p>
+    <p id="confirmar-privacidade" class="aviso"></p>
+    <div class="botoes">
+      <button id="confirmar-sim" class="principal" type="button">Criar a voz</button>
+      <button id="confirmar-nao" type="button">Agora não</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirmar-excluir">
+    <h2>Excluir “<span id="excluir-titulo"></span>”?</h2>
+    <p>O reel sai desta lista. A pasta dele, com a voz, as imagens e os vídeos, vai para a Lixeira do Windows.</p>
+    <p class="aviso">Pela Lixeira dá para recuperar os arquivos, mas o reel não volta para a lista.</p>
+    <div class="botoes">
+      <button id="excluir-sim" class="perigo" type="button">Excluir</button>
+      <button id="excluir-nao" type="button">Agora não</button>
+    </div>
+  </dialog>
+
+  <footer>Para mudar a fala ou um desenho, peça na conversa com o Claude. Para seguir de onde parou, escreva lá: “continua meu reel”.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

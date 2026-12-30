@@ -1,0 +1,9 @@
+{
+  "nome": "Papel recortado",
+  "letras_na_legenda": 19,
+  "cores": {
+    "manha": "Manhã clara",
+    "tarde": "Fim de tarde",
+    "noite": "Noite de lua"
+  }
+}

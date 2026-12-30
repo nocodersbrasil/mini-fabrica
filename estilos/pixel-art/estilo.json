@@ -1,0 +1,9 @@
+{
+  "nome": "Pixel art",
+  "letras_na_legenda": 15,
+  "cores": {
+    "aventura": "Dia de aventura",
+    "entardecer": "Pôr do sol",
+    "neon": "Noite neon"
+  }
+}
